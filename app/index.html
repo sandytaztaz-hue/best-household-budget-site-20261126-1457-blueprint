@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dompet Keluarga — Blueprint Rumah Wijaya · November 2026</title>
+<meta name="description" content="The Wijaya family budget drawn as the blueprint of their house in Bandung: every rupiah has a room. Rp 12.500.000 assigned, Rp 0 left, 52 entries reconciled.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="title-row">
+    <div>
+      <div class="eyebrow">Dompet Keluarga · Bandung · Sheet set 01–08</div>
+      <h1>Blueprint Rumah Wijaya</h1>
+      <p class="subtitle">The household budget, drawn as the blueprint of a house — every rupiah has a room. Budi &amp; Sari Wijaya, two children, Bandung.</p>
+    </div>
+    <label class="month-pick">Month
+      <select id="month-select" aria-label="Report month">
+        <option value="Jun">Jun 2026</option>
+        <option value="Jul">Jul 2026</option>
+        <option value="Aug">Aug 2026</option>
+        <option value="Sep">Sep 2026</option>
+        <option value="Oct">Oct 2026</option>
+        <option value="Nov" selected>Nov 2026</option>
+      </select>
+    </label>
+  </div>
+  <nav class="nav" aria-label="Sheets">
+    <a href="#sheet-plan" class="active">01 Floor Plan</a>
+    <a href="#sheet-ledger">02 Room Ledger</a>
+    <a href="#sheet-planner">03 Planner</a>
+    <a href="#sheet-goals">04 Goals</a>
+    <a href="#sheet-bills">05 Bills</a>
+    <a href="#sheet-elevation">06 Elevation</a>
+    <a href="#sheet-reports">07 Reports</a>
+    <a href="#sheet-whatif">08 What-If</a>
+    <span class="recon">✓ 4/4 accounts · Rp 0 diff</span>
+  </nav>
+</header>
+
+<main>
+<!-- SHEET 01 -->
+<section class="sheet" id="sheet-plan">
+  <div class="sheet-label"><span><b>Sheet 01</b> — Floor Plan</span><span>Scale 1 : 1 rupiah · Nov 2026</span></div>
+  <p class="headline">Payday <strong>Rp 12.500.000</strong> · every rupiah assigned to a room · <span class="big" id="headline-left">Rp 0</span> left unassigned · <span id="headline-count">52 entries reconciled</span></p>
+  <div class="kpis">
+    <div class="kpi"><span>Income · Payday Nov 1</span><div class="kpi-num" id="kpi-income">Rp 12.500.000</div><small>Budi salary, paid in full</small></div>
+    <div class="kpi"><span>Planned · 10 rooms</span><div class="kpi-num" id="kpi-planned">Rp 10.200.000</div><small>Assigned before spending</small></div>
+    <div class="kpi"><span>Spent · Nov 1–27</span><div class="kpi-num" id="kpi-spent">Rp 9.830.000</div><small>52 entries, all receipted</small></div>
+    <div class="kpi"><span>Saved</span><div class="kpi-num" id="kpi-saved">Rp 2.670.000</div><small id="kpi-saved-pct">21,4% of income</small></div>
+  </div>
+  <div class="alert" id="alert">
+    <span id="alert-text"></span>
+    <button class="btn amber" id="fix-btn" type="button">Move Rp 50.000 Health → Entertainment</button>
+  </div>
+  <div class="pace">
+    <span id="pace-label">Day 27 of 30 — 90% of November elapsed</span>
+    <div class="pace-track"><div class="pace-fill" id="pace-fill" style="width:90%"></div></div>
+    <span id="pace-note"></span>
+  </div>
+  <div class="plan-wrap" id="plan">
+    <div class="roof">△ ROOF — GOALS · <strong id="roof-amt"></strong></div>
+    <div class="plan">
+      <button class="room" type="button" data-cat="housing"><span class="room-name">Master Bedroom</span><span class="room-cat">Housing</span><span class="room-assigned"></span><span class="room-spent"></span><span class="room-bar"><span class="room-bar-fill"></span></span><span class="room-flag"></span></button>
+      <button class="room" type="button" data-cat="kids"><span class="room-name">Kids' Room</span><span class="room-cat">Kids</span><span class="room-assigned"></span><span class="room-spent"></span><span class="room-bar"><span class="room-bar-fill"></span></span><span class="room-flag"></span></button>
+      <button class="room" type="button" data-cat="health"><span class="room-name">Bathroom</span><span class="room-cat">Health</span><span class="room-assigned"></span><span class="room-spent"></span><span class="room-bar"><span class="room-bar-fill"></span></span><span class="room-flag"></span></button>
+      <button class="room" type="button" data-cat="groceries"><span class="room-name">Living Room</span><span class="room-cat">Groceries</span><span class="room-assigned"></span><span class="room-spent"></span><span class="room-bar"><span class="room-bar-fill"></span></span><span class="room-flag"></span></button>
+      <button class="room" type="button" data-cat="dining"><span class="room-name">Kitchen</span><span class="room-cat">Dining Out</span><span class="room-assigned"></span><span class="room-spent"></span><span class="room-bar"><span class="room-bar-fill"></span></span><span class="room-flag"></span></button>
+      <button class="room" type="button" data-cat="clothing"><span class="room-name">Pantry</span><span class="room-cat">Clothing</span><span class="room-assigned"></span><span class="room-spent"></span><span class="room-bar"><span class="room-bar-fill"></span></span><span class="room-flag"></span></button>
+      <button class="room" type="button" data-cat="transport"><span class="room-name">Garage</span><span class="room-cat">Transport</span><span class="room-assigned"></span><span class="room-spent"></span><span class="room-bar"><span class="room-bar-fill"></span></span><span class="room-flag"></span></button>
+      <button class="room" type="button" data-cat="misc"><span class="room-name">Study</span><span class="room-cat">Misc</span><span class="room-assigned"></span><span class="room-spent"></span><span class="room-bar"><span class="room-bar-fill"></span></span><span class="room-flag"></span></button>
+      <button class="room" type="button" data-cat="utilities"><span class="room-name">Utility Room</span><span class="room-cat">Utilities</span><span class="room-assigned"></span><span class="room-spent"></span><span class="room-bar"><span class="room-bar-fill"></span></span><span class="room-flag"></span></button>
+      <button class="room" type="button" data-cat="entertainment" style="grid-column: span 3"><span class="room-name">Garden</span><span class="room-cat">Entertainment — the only room over plan</span><span class="room-assigned"></span><span class="room-spent"></span><span class="room-bar"><span class="room-bar-fill"></span></span><span class="room-flag"></span></button>
+    </div>
+    <div class="foundation"><span>▭ FOUNDATION — SAVINGS</span><strong id="foundation-amt"></strong></div>
+    <p class="plan-foot">Tap any room to filter the Room Ledger (Sheet 02) to that category. The foundation holds what the house keeps; the roof holds what it is saving for.</p>
+  </div>
+</section>
+
+<!-- SHEET 02 -->
+<section class="sheet" id="sheet-ledger">
+  <div class="sheet-label"><span><b>Sheet 02</b> — Room Ledger</span><span id="ledger-month-label">November 2026</span></div>
+  <h2>Every entry, receipted</h2>
+  <p class="lede">52 spending entries, each in its room, adding up to the rupiah to the plan. Search, filter, sort — or add, edit and delete entries; the totals above move with them.</p>
+  <div class="controls">
+    <input type="search" id="ledger-search" placeholder="Search descriptions or rooms…" aria-label="Search ledger">
+    <select id="ledger-cat" aria-label="Filter by room">
+      <option value="all">All rooms</option>
+      <option value="housing">Master Bedroom · Housing</option>
+      <option value="utilities">Utility Room · Utilities</option>
+      <option value="groceries">Living Room · Groceries</option>
+      <option value="transport">Garage · Transport</option>
+      <option value="dining">Kitchen · Dining Out</option>
+      <option value="entertainment">Garden · Entertainment</option>
+      <option value="health">Bathroom · Health</option>
+      <option value="kids">Kids' Room · Kids</option>
+      <option value="clothing">Pantry · Clothing</option>
+      <option value="misc">Study · Misc</option>
+    </select>
+    <select id="ledger-type" aria-label="Filter by type">
+      <option value="all">All types</option>
+      <option value="Need">Need</option>
+      <option value="Want">Want</option>
+      <option value="Other">Other</option>
+    </select>
+    <select id="ledger-sort" aria-label="Sort ledger">
+      <option value="date-desc">Newest first</option>
+      <option value="date-asc">Oldest first</option>
+      <option value="amt-desc">Largest amount</option>
+      <option value="amt-asc">Smallest amount</option>
+      <option value="name">Description A–Z</option>
+    </select>
+    <button class="btn ghost" id="ledger-reset" type="button">Reset</button>
+    <button class="btn" id="csv-ledger" type="button">Download CSV</button>
+  </div>
+  <table class="ledger">
+    <thead><tr><th>Date</th><th>Description</th><th>Room</th><th style="text-align:right">Amount</th><th>Type</th><th>Actions</th></tr></thead>
+    <tbody id="ledger-body"></tbody>
+  </table>
+  <div class="ledger-foot">
+    <span id="ledger-count"></span>
+    <span class="pager"><button class="btn ghost small" id="prev-page" type="button">← Prev</button><span id="ledger-page"></span><button class="btn ghost small" id="next-page" type="button">Next →</button></span>
+  </div>
+  <form class="tx-form" id="tx-form">
+    <label>Day <input type="number" id="tx-day" value="28"></label>
+    <label>Description <input type="text" id="tx-desc" placeholder="e.g. Pasar Baru — groceries" size="26"></label>
+    <label>Room <select id="tx-cat">
+      <option value="groceries">Living Room · Groceries</option>
+      <option value="housing">Master Bedroom · Housing</option>
+      <option value="utilities">Utility Room · Utilities</option>
+      <option value="transport">Garage · Transport</option>
+      <option value="dining">Kitchen · Dining Out</option>
+      <option value="entertainment">Garden · Entertainment</option>
+      <option value="health">Bathroom · Health</option>
+      <option value="kids">Kids' Room · Kids</option>
+      <option value="clothing">Pantry · Clothing</option>
+      <option value="misc">Study · Misc</option>
+    </select></label>
+    <label>Amount (Rp) <input type="number" id="tx-amt" placeholder="100000"></label>
+    <button class="btn" id="tx-submit" type="submit">Add entry</button>
+    <button class="btn ghost" id="tx-cancel" type="button">Cancel</button>
+  </form>
+  <p class="tx-msg" id="tx-msg"></p>
+</section>
+
+<!-- SHEET 03 -->
+<section class="sheet" id="sheet-planner">
+  <div class="sheet-label"><span><b>Sheet 03</b> — Budget Planner</span><span>Zero-based · Nov 2026</span></div>
+  <h2>Plan the rooms before the month starts</h2>
+  <p class="lede">Each bar is what the room actually spent against its plan. Edit any plan amount — the totals and the zero-based balance update at once.</p>
+  <div id="planner-rows"></div>
+  <p class="plan-total" id="planner-total"></p>
+  <p class="plan-note" id="planner-note"></p>
+  <button class="btn ghost" id="planner-reset" type="button">Reset plan to Rp 10.200.000</button>
+  <button class="btn" id="csv-planner" type="button">Download planner CSV</button>
+</section>
+
+<!-- SHEET 04 -->
+<section class="sheet" id="sheet-goals">
+  <div class="sheet-label"><span><b>Sheet 04</b> — Savings Goals</span><span>The roof</span></div>
+  <h2>What the house is saving for</h2>
+  <p class="lede">Six goals under the roof. Add money to any goal — the bar and the total move, and the goal never accepts more than its target.</p>
+  <p class="goals-total" id="goals-total"></p>
+  <div class="goals-grid" id="goals-grid"></div>
+</section>
+
+<!-- SHEET 05 -->
+<section class="sheet" id="sheet-bills">
+  <div class="sheet-label"><span><b>Sheet 05</b> — Bills &amp; Reminders</span><span>December cycle</span></div>
+  <h2>Bills due before December 20</h2>
+  <p class="lede">Eight bills. Mark one paid and the list re-sorts — unpaid first, nearest due date on top.</p>
+  <p class="bills-next" id="bills-next"></p>
+  <div id="bills-list"></div>
+</section>
+
+<!-- SHEET 06 -->
+<section class="sheet" id="sheet-elevation">
+  <div class="sheet-label"><span><b>Sheet 06</b> — The Elevation</span><span>Checking · BCA</span></div>
+  <h2>Checking, day by day</h2>
+  <p class="lede">The elevation of the month: payday lifts the house to Rp 13.920.000, then 52 entries bring it down — never near the floor.</p>
+  <svg class="chart" id="elev-svg" role="img" aria-label="Checking balance curve for the month"></svg>
+  <p class="caption" id="elev-caption"></p>
+  <h3 class="subhead">Accounts — 4/4 reconciled</h3>
+  <div id="accounts-list"></div>
+  <p class="accounts-total" id="accounts-total"></p>
+</section>
+
+<!-- SHEET 07 -->
+<section class="sheet" id="sheet-reports">
+  <div class="sheet-label"><span><b>Sheet 07</b> — Reports</span><span>Jun – Nov 2026</span></div>
+  <h2>Six months on one sheet</h2>
+  <p class="lede">Income is Rp 12.500.000 every month. Dark bars are spent, amber bars are saved. November is the best month of the half-year.</p>
+  <svg class="chart" id="reports-svg" role="img" aria-label="Monthly spending and saving, June to November 2026"></svg>
+  <p class="legend"><i class="spent"></i>Spent <i class="saved"></i>Saved (Rp jt)</p>
+  <p class="best-worst"><span id="best-month"></span><span id="worst-month"></span></p>
+  <h3 class="subhead">Where November's money went</h3>
+  <div id="cat-breakdown"></div>
+</section>
+
+<!-- SHEET 08 -->
+<section class="sheet" id="sheet-whatif">
+  <div class="sheet-label"><span><b>Sheet 08</b> — What-If Simulator</span><span>Try it before you spend it</span></div>
+  <h2>What if we ate out less?</h2>
+  <p class="lede">Slide the cuts and watch the saving grow. Two small changes, one bigger foundation.</p>
+  <div class="wi-row"><label for="wi-dining">Cut Dining Out (Kitchen)</label><input type="range" id="wi-dining" min="0" max="100" step="10" value="50"><span id="wi-dining-val">50%</span></div>
+  <div class="wi-row"><label for="wi-ent">Cut Entertainment (Garden)</label><input type="range" id="wi-ent" min="0" max="100" step="10" value="0"><span id="wi-ent-val">0%</span></div>
+  <p class="wi-result" id="wi-result"></p>
+  <p class="caption">Example: Dining Out at 50% frees Rp 280.000 — enough to finish the Garden overrun five times over and still add to the Emergency Fund.</p>
+</section>
+</main>
+
+<footer>
+  Blueprint Rumah Wijaya — drawn for Budi &amp; Sari Wijaya, Bandung. Figures reconciled across 4 accounts, 52 entries, 10 rooms and 6 goals. Rp 0 difference, Rp 0 left unassigned.
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
